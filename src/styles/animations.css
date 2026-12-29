@@ -1,0 +1,1129 @@
+
+/* ==========================================================================
+   INTRO STAGE & LADYBUG FLIGHT (LEGACY / V1)
+   ========================================================================== */
+
+/* Dark intro scene */
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #03030a;
+}
+
+/* Main journey */
+.ladybug-flight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 5;
+  opacity: 0;
+  animation: ladybugJourney 11s ease-in-out forwards;
+}
+
+/* Tiny natural movement */
+.ladybug-bob {
+  position: relative;
+  animation: ladybugFloat 2s ease-in-out infinite;
+}
+
+.ladybug {
+  position: relative;
+  width: 54px;
+  height: 48px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 8px rgba(255, 75, 85, 0.25));
+}
+
+/* Red shell */
+.ladybug-shell {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  width: 39px;
+  height: 34px;
+  border-radius: 55% 55% 48% 48%;
+  background: radial-gradient(
+    circle at 30% 22%,
+    #ff7777,
+    #ed263c 48%,
+    #a70c29 100%
+  );
+  border: 1px solid #7e1026;
+  box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Shell division */
+.shell-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(35, 8, 18, 0.8);
+}
+
+/* Black spots */
+.spot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #17131c;
+}
+
+.spot-one {
+  top: 8px;
+  left: 7px;
+}
+
+.spot-two {
+  top: 20px;
+  left: 11px;
+}
+
+.spot-three {
+  top: 8px;
+  right: 7px;
+}
+
+.spot-four {
+  top: 20px;
+  right: 11px;
+}
+
+/* Head */
+.ladybug-head {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  left: 0;
+  width: 19px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #44404b, #111018 75%);
+}
+
+/* Antennae */
+.ladybug-antenna {
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  width: 2px;
+  height: 11px;
+  background: #17131c;
+  border-radius: 3px;
+  transform-origin: bottom;
+}
+
+.antenna-left {
+  left: 5px;
+  transform: rotate(-35deg);
+}
+
+.antenna-right {
+  left: 14px;
+  transform: rotate(25deg);
+}
+
+/* Six tiny legs */
+.ladybug-legs span {
+  position: absolute;
+  z-index: -1;
+  width: 11px;
+  height: 2px;
+  background: #17131c;
+  border-radius: 3px;
+}
+
+.ladybug-legs span:nth-child(1) {
+  top: 20px;
+  left: 14px;
+  transform: rotate(35deg);
+}
+
+.ladybug-legs span:nth-child(2) {
+  top: 29px;
+  left: 13px;
+  transform: rotate(-30deg);
+}
+
+.ladybug-legs span:nth-child(3) {
+  top: 38px;
+  left: 17px;
+  transform: rotate(25deg);
+}
+
+.ladybug-legs span:nth-child(4) {
+  top: 20px;
+  right: 1px;
+  transform: rotate(-35deg);
+}
+
+.ladybug-legs span:nth-child(5) {
+  top: 29px;
+  right: 0;
+  transform: rotate(30deg);
+}
+
+.ladybug-legs span:nth-child(6) {
+  top: 38px;
+  right: 4px;
+  transform: rotate(-25deg);
+}
+
+/* Soft shadow beneath the ladybug */
+.ladybug-shadow {
+  width: 30px;
+  height: 5px;
+  margin: 10px auto 0;
+  border-radius: 50%;
+  background: rgba(160, 160, 190, 0.18);
+  filter: blur(5px);
+}
+
+/* Slow journey from top to bottom */
+@keyframes ladybugJourney {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -80px) rotate(-15deg) scale(0.7);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translate(calc(-50% - 9vw), 12vh) rotate(8deg) scale(0.9);
+  }
+
+  27% {
+    transform: translate(calc(-50% + 8vw), 29vh) rotate(-8deg) scale(1);
+  }
+
+  38% {
+    transform: translate(calc(-50% + 8vw), 29vh) rotate(-3deg) scale(1);
+  }
+
+  55% {
+    transform: translate(calc(-50% - 5vw), 51vh) rotate(10deg) scale(1);
+  }
+
+  72% {
+    transform: translate(calc(-50% + 7vw), 72vh) rotate(-8deg) scale(0.95);
+  }
+
+  88% {
+    opacity: 1;
+    transform: translate(calc(-50% + 12vw), 91vh) rotate(12deg) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 15vw), 110vh) rotate(20deg) scale(0.75);
+  }
+}
+
+@keyframes ladybugFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ladybug-flight,
+  .ladybug-bob {
+    animation: none;
+  }
+
+  .ladybug-flight {
+    opacity: 1;
+    top: 40%;
+  }
+}
+
+
+/* ==========================================================================
+   LADYBUG STAGE & TRAIL (V2)
+   ========================================================================== */
+
+/* ===================== LADYBUG ===================== */
+.lb-stage {
+  /* ---- easy tuning knobs ---- */
+  --lb-size: clamp(64px, 10vmin, 104px);   /* ladybug width */
+  --lb-leg-speed: 0.6s;                    /* higher = slower legs */
+  --lb-antenna-speed: 2.2s;
+  --lb-float-speed: 3.8s;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;   /* clicks and taps do nothing */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 10;
+}
+
+/* The glowing trail she draws: three soft strokes stacked */
+.lb-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.lb-trail path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lb-trail-wide { stroke: rgba(255, 255, 255, 0.025); } /* soft magic violet aura */
+.lb-trail-mid  { stroke: rgba(244, 79, 79, 0.514); } /* glowing rose-pink ribbon */
+.lb-trail-core { stroke: rgba(236, 26, 26, 0.927); } /* fine luminous core */
+
+.lb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(255, 95, 130, 0.25))
+          drop-shadow(0 0 18px rgba(192, 132, 252, 0.14));
+}
+
+/* Position and rotation are set by the loop in Ladybug.jsx */
+.lb-travel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lb-size);
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Tiny bobbing and tilt */
+.lb-float {
+  will-change: transform;
+  animation: lb-float var(--lb-float-speed) ease-in-out infinite alternate;
+}
+
+/* Legs and antennae */
+.lb-leg {
+  transform-box: view-box;
+  animation: lb-leg var(--lb-leg-speed) ease-in-out infinite alternate;
+}
+.lb-leg--b { animation-direction: alternate-reverse; }
+
+.lb-antenna {
+  transform-box: view-box;
+  animation: lb-antenna var(--lb-antenna-speed) ease-in-out infinite alternate;
+}
+.lb-antenna--r {
+  animation-duration: calc(var(--lb-antenna-speed) * 1.25);
+  animation-direction: alternate-reverse;
+}
+
+/* When she pauses, the legs stop walking (antennae keep moving) */
+.lb-resting .lb-leg { animation-play-state: paused; }
+
+/* Ladybug V2 keyframes & reduced motion */
+@keyframes lb-float {
+  from { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  to   { transform: translate3d(calc(var(--lb-size) * 0.02), calc(var(--lb-size) * -0.04), 0) rotate(1.8deg); }
+}
+@keyframes lb-leg {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+@keyframes lb-antenna {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(6deg); }
+}
+
+/* Reduced motion: she just fades in and out in place, no walking, no trail */
+@media (prefers-reduced-motion: reduce) {
+  .lb-float, .lb-leg, .lb-antenna { animation: none; }
+  .lb-trail { display: none; }
+}
+
+
+/* ==========================================================================
+   LADYBUG KEYFRAMES & TRAVEL PATH (DUPLICATE / EXTRA BLOCKS)
+   ========================================================================== */
+
+/* Duplicate ladybug float/leg/antenna keyframes */
+@keyframes lb-float {
+  from { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  to   { transform: translate3d(calc(var(--lb-size) * 0.02), calc(var(--lb-size) * -0.04), 0) rotate(1.8deg); }
+}
+@keyframes lb-leg {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+@keyframes lb-antenna {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(6deg); }
+}
+
+/* Reduced motion: it just fades in and out in place, no walking */
+@media (prefers-reduced-motion: reduce) {
+  .lb-float, .lb-leg, .lb-antenna { animation: none; }
+}
+
+/* ---------- keyframes ---------- */
+@keyframes lb-fade {
+  0%   { opacity: 0; }
+  14%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/*
+  Path. Each pair of keyframes = walk, then a short pause where it
+  hesitates and turns slightly. Move the percentages to change pause timing.
+  rotate(180deg) = head pointing down; bigger = turned toward the left.
+*/
+@keyframes lb-travel {
+  0% {
+    transform: translate3d(calc(var(--lb-sway) * 0.1), calc(var(--lb-size) * -1.8), 0) rotate(186deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  14% { /* walk left */
+    transform: translate3d(calc(var(--lb-sway) * -0.55), calc(var(--lb-vh) * 0.16), 0) rotate(198deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  19% { /* pause 1 */
+    transform: translate3d(calc(var(--lb-sway) * -0.58), calc(var(--lb-vh) * 0.165), 0) rotate(191deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  38% { /* walk right */
+    transform: translate3d(calc(var(--lb-sway) * 0.7), calc(var(--lb-vh) * 0.38), 0) rotate(164deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  43% { /* pause 2 */
+    transform: translate3d(calc(var(--lb-sway) * 0.72), calc(var(--lb-vh) * 0.385), 0) rotate(170deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  62% { /* walk left */
+    transform: translate3d(calc(var(--lb-sway) * -0.35), calc(var(--lb-vh) * 0.6), 0) rotate(192deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  66% { /* pause 3 */
+    transform: translate3d(calc(var(--lb-sway) * -0.36), calc(var(--lb-vh) * 0.605), 0) rotate(184deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  86% { /* walk right */
+    transform: translate3d(calc(var(--lb-sway) * 0.55), calc(var(--lb-vh) * 0.86), 0) rotate(170deg);
+    animation-timing-function: var(--lb-ease);
+  }
+  100% { /* exit below the screen */
+    transform: translate3d(calc(var(--lb-sway) * 0.1), calc(var(--lb-vh) + var(--lb-size) * 1.8), 0) rotate(178deg);
+  }
+}
+
+/* Second duplicate ladybug float/leg/antenna keyframes */
+@keyframes lb-float {
+  from { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  to   { transform: translate3d(calc(var(--lb-size) * 0.03), calc(var(--lb-size) * -0.05), 0) rotate(2.2deg); }
+}
+
+@keyframes lb-leg {
+  from { transform: rotate(-7deg); }
+  to   { transform: rotate(7deg); }
+}
+
+@keyframes lb-antenna {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(6deg); }
+}
+
+/* Reduced motion: no walking, just a calm fade in and out */
+@keyframes lb-travel-still {
+  from, to {
+    transform: translate3d(0, calc(var(--lb-vh) * 0.42), 0) rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-travel { animation: lb-travel-still var(--lb-duration) linear var(--lb-delay) both; }
+  .lb-float, .lb-leg, .lb-antenna { animation: none; }
+}
+
+
+/* ==========================================================================
+   SNOWFALL LAYER
+   ========================================================================== */
+
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: snowfallAppear 3s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes snowfallAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   LETTER OVERLAY & SCROLLABLE CARD
+   ========================================================================== */
+
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: transform, opacity;
+  pointer-events: none;
+
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    
+       .birthday-letter {
+  box-shadow:
+    0 0 18px rgba(241, 174, 215, 0.187),
+    0 0 48px rgba(245, 160, 234, 0.217),
+    0 20px 80px rgba(0, 0, 0, 0.45);
+}
+
+}
+
+.letter-overlay.letter-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.letter-overlay.letter-closing {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fixed-size letter frame (OUTER border containing the whole letter div) */
+.birthday-letter {
+  position: relative;
+  isolation: isolate;
+  width: min(540px, 92vw);
+  height: min(460px, 78vh);
+  padding: 34px 32px 28px;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  text-align: center;
+  color: #f8edf1c9;
+
+  background: rgba(30, 30, 38, 0.8);
+  border: 1.3px solid rgba(240, 174, 207, 0.557) !important; /* outer border */
+  border-radius: 18px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+}
+
+/* Delicate inner hairline frame around the letter and its contents */
+.birthday-letter::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(245, 223, 228, 0.532);
+  border-radius: 12px;
+  box-shadow:
+    0 0 12px rgba(250, 204, 221, 0.249),
+    0 0 26px rgba(210, 53, 179, 0.185),
+    inset 0 0 10px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Close (X) button inside the letter */
+.letter-close {
+  position: absolute;
+  top: 25px;
+  right: 29px;
+  z-index: 3;
+
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 224, 235, 0.08);
+  border: 1px solid rgba(255, 224, 235, 0.25);
+  border-radius: 999px;
+  color: #f8edf1;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.letter-close:hover {
+  background: rgba(244, 114, 182, 0.2);
+  border-color: rgba(255, 224, 235, 0.5);
+  transform: scale(1.06);
+}
+
+/* Reset the symbols and keep ornamental lines on one line */
+.birthday-letter .letter-symbols-raw,
+.birthday-letter .letter-glyph-raw {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: 0 0 12px rgba(252, 225, 237, 0.92);
+  color: #fcc6da;
+}
+
+.birthday-letter .letter-symbols-raw {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  font-size: clamp(0.75rem, 2.3vw, 1.15rem);
+  line-height: 1.95;
+}
+
+/* Style ONLY the h1 text */
+.birthday-letter .letter-heading {
+  font-family: "Lavishly Yours", "Corinthia", cursive;
+font-size: clamp(2rem, 4.6vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #fbdbef;
+  text-shadow: 0 0 12px rgba(252, 225, 237, 0.92);
+  margin: 0.25rem 0;
+  
+}
+
+/* Only this inner area scrolls */
+.letter-scroll {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 12px 8px;
+  margin-top: 14px;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 229, 240, 0.824) rgba(255, 255, 255, 0.08);
+}
+
+/* Chrome / Edge / Safari */
+.letter-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.letter-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 77, 190, 0.65),
+    rgba(249, 216, 225, 0.75)
+  );
+  border-radius: 999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(192, 132, 252, 0.85),
+    rgba(249, 216, 225, 0.95)
+  );
+}
+
+.font-carattere {
+  font-family: "Carattere", "Lavishly Yours", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-bad-script {
+  font-family: "Bad Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-marck-script {
+  font-family: "Marck Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.letter-message {
+  color: #eee1e8;
+  font-family: "Marck Script", cursive;
+  font-size: 22px;
+  line-height: 1.6;
+  letter-spacing: 1.2px;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.letter-signature {
+  display: block;
+  margin-top: 22px;
+  font-family: coque, "Lavishly Yours", cursive;
+  font-style: normal;
+  font-size: 20px;
+  color: #f5c2d9;
+}
+
+/* Soft floating corner icon to reopen the letter */
+.letter-reopen-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 12;
+
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(13, 13, 28, 0.76);
+  border: 1px solid rgba(255, 224, 235, 0.28);
+  border-radius: 999px;
+  color: #f5c2d9;
+  font-size: 18px;
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(192, 132, 252, 0.18);
+
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.92);
+  pointer-events: none;
+
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.letter-reopen-btn.is-visible {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.letter-reopen-btn:hover {
+  opacity: 1;
+  background: rgba(244, 114, 182, 0.18);
+  border-color: rgba(255, 224, 235, 0.55);
+  transform: translate3d(0, -2px, 0) scale(1.05);
+}
+
+/* ==========================================================================
+   RESPONSIVE OVERRIDES (Mobile / iPad / Desktop)
+   ========================================================================== */
+
+   /* ==========================================================================
+   RESPONSIVE HEADING (Mobile / iPad / Desktop)
+   ========================================================================== */
+
+/* Mobile */
+@media (max-width: 767px) {
+  .birthday-letter .letter-heading {
+    font-size: clamp(1rem, 7.2vw, 2.5rem);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+/* iPad / Tablet */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .birthday-letter .letter-heading {
+    font-size: clamp(2.6rem, 4.8vw, 3.25rem);
+    line-height: 1.18;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1181px) {
+  .birthday-letter .letter-heading {
+    font-size: clamp(3rem, 3.6vw, 3.7rem);
+    line-height: 1.14;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .birthday-letter {
+    width: 93vw;
+    height: min(420px, 82dvh);
+    padding: 30px 22px 24px;
+  }
+
+  .birthday-letter::before {
+    inset: 15px;
+    border-radius: 10px;
+  }
+
+  .birthday-letter .letter-eyebrow {
+    font-size: clamp(0.1rem, 3.2vw, 1.22rem);
+    line-height: 1.5;
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+
+  .letter-message {
+    font-size: 19px;
+    line-height: 1.4;
+    letter-spacing: 0.6px;
+  }
+}
+
+/* iPad / Tablet */
+@media (min-width: 768px) and (max-width: 1380px) {
+  .birthday-letter {
+    width: min(520px, 84vw);
+    height: min(720px, 74dvh);
+    padding: 24px 26px 30px;
+  }
+
+  .birthday-letter .letter-eyebrow {
+    font-size: clamp(0.9rem, 2.6vw, 1.95rem);
+    line-height: 1.8;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .letter-message {
+    font-size: 26px;
+    line-height: 1.75;
+    letter-spacing: 1.3px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1181px) {
+  .birthday-letter {
+    width: min(560px, 46vw);
+    height: min(500px, 66dvh);
+    padding: 34px 34px 28px;
+  }
+
+  .birthday-letter .letter-eyebrow {
+    font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+    line-height: 1.9;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .letter-message {
+    font-size: 22px;
+    line-height: 1.65;
+    letter-spacing: 1.2px;
+  }
+}
+/* ==========================================================================
+   INTRO SCREEN — FONTS & HIERARCHY (RESTORED)
+   ========================================================================== */
+
+.in-screen {
+  --bg-void: #03030a;
+  --bg-plum: #190b1d;
+  --ink-cream: #fff5f8;
+  --ink-muted: #e2d1e4;
+  --rose-quartz: #f5bfd6;
+  --lavender-mist: #fde6f6;
+  --champagne: #fcb4ca;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-name: "Monsieur La Doulaise", "Tangerine", cursive;
+  --font-script: "Tangerine", "Mea Culpa", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-subs: "Lavishly Yours", static;
+  --font-sub: "Corinthia", cursive;
+
+
+.in-screen .in-sub {
+  margin: 1rem 0 0;
+  max-width: 32ch;
+  font-family: var(--font-sub);
+  font-weight: 400; /* use 700 if you want it bolder */
+  font-style: normal;
+  font-size: clamp(1.5rem, 3.8vw, 2rem);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  padding-bottom: 2.25rem;
+}
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 56%, rgba(245, 191, 214, 0.13), transparent 72%),
+    radial-gradient(circle at 50% 15%, rgba(220, 201, 255, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-plum) 100%);
+  color: var(--ink-cream);
+}
+.in-screen {
+  --font-name: "Mea Culpa", cursive;
+  --font-script: "Tangerine", cursive;
+}
+
+.in-screen .in-name {
+  font-family: var(--font-name);
+  font-weight: 400; /* Mea Culpa is a single-weight calligraphy cut */
+}
+
+.in-screen .in-script {
+  flex-basis: 100%;
+  margin-top: var(--script-mt, 0.35rem);
+  padding: var(--script-pad-y, 0.35rem) var(--script-pad-x, 0.75rem);
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7.6vw, 3.9rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--lavender-mist);
+  text-shadow: 0 6px 24px rgba(249, 206, 246, 0.872);
+}
+
+.in-content {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 32rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+ 
+}
+
+.in-screen .in-eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.7vw, 0.78rem);
+  font-weight: 300;
+  letter-spacing: 0.67em;
+  text-transform: uppercase;
+  padding-bottom: 60px;
+  color: var(--rose-quartz);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 3);
+}
+
+.in-screen .in-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 1.55rem;
+  padding-bottom: 20px;
+  color: var(--ink-cream);
+}
+
+.in-screen .in-name {
+  font-family: var(--font-name);
+  font-size: clamp(3.4rem, 11vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  color: var(--champagne);
+  text-shadow: 0 0 26px rgba(238, 18, 117, 0.845);
+}
+
+.in-screen .in-title-rest {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.8vw, 3.35rem);
+  font-weight: 500;
+}
+
+.in-screen .in-script {
+  flex-basis: 100%;
+  margin-top: 0.35rem;
+  font-family: var(--font-script);
+  font-style: normal;
+  padding-top: 20px;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7.6vw, 3.9rem);
+  line-height: 0.92;
+  color: var(--lavender-mist);
+  text-shadow: 0 6px 24px rgba(253, 205, 250, 0.872);
+}
+
+
+
+
+/*🦄*/
+.in-screen .in-sub {
+  margin: 1rem 0 0;
+  max-width: 35ch;
+  font-family: var(--font-sub);
+  font-weight: 700; /* use 700 if you want it bolder */
+  font-style: normal;
+  font-size: clamp(1.5rem, 4.8vw, 2.5rem);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  padding-bottom: 2.25rem;
+   letter-spacing: 0.07em;
+}
+
+.in-screen .in-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  border-radius: 999px;
+  border: 1px solid rgba(241, 238, 239, 0.767);
+  background: linear-gradient(180deg, rgba(239, 150, 189, 0.429), rgba(154, 131, 141, 0.196));
+  color: var(--ink-cream);
+    font-family: var(--font-sub);
+padding:0.45rem 1.1rem;
+  font-size: 1.32rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.in-screen .in-hint {
+  margin: 2.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: rgba(226, 209, 228, 0.6);
+}
+
+
+/* ==========================================================================
+   LITTLE BLACK CAT (INTRO)
+   ========================================================================== */
+.in-cta .in-cat {
+  width: 105px;   /* ← change this to whatever size you want */
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(242, 129, 178, 0.331));
+
+  /* Eye controls */
+  --eye-glow: rgba(246, 208, 235, 0.92);
+  --pupil-scale: 1;
+  --pupil-shift-x: 0px;
+  --pupil-shift-y: 0px;
+}
+
+
+/* Gentle breathing motion on the whole cat */
+.in-cat-breathe {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cat-breathe 3.8s ease-in-out infinite;
+}
+
+/* Subtle whisker twitch */
+.in-cat-whiskers {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cat-whiskers 4.5s ease-in-out infinite;
+}
+
+/* Soft glow around the white eyes */
+.in-cat-eyes {
+  filter:
+    drop-shadow(0 0 4px var(--eye-glow))
+    drop-shadow(0 0 11px rgba(212, 181, 209, 0.237));
+}
+
+/* Inner dot / pupil */
+.in-eye-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(var(--pupil-shift-x), var(--pupil-shift-y)) scale(var(--pupil-scale));
+  transition: transform 0.25s ease;
+}
+
+/* Tiny highlight dot */
+.in-eye-sparkle {
+  opacity: 0.9;
+}
+
+
+/* --- Keyframes --- */
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.02);
+  }
+}
+
+@keyframes cat-whiskers {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .in-cat-breathe,
+  .in-cat-whiskers {
+    animation: none;
+  }
+}
+@keyframes introFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

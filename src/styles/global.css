@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05050d;
+}
+
+.ascii-scene {
+  width: 100%;
+  height: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #05050d;
+}
+
+.ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03030a;
+}
+
+.birthday-experience {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #03030a;
+}
+
+/* ASCII scene */
+/* ASCII scene */
+.ascii-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: #05050d;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+
+.ascii-scene.is-visible {
+  opacity: 1;
+}
+
+.ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Boosts color life and contrast while giving bright snow/lights a soft glow */
+  filter: saturate(1.45) contrast(1.16) brightness(1.12)
+          drop-shadow(0 0 6px rgba(255, 255, 255, 0.22));
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ascii-scene {
+    transition: none;
+  }
+}
+
