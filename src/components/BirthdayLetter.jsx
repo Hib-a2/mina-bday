@@ -90,7 +90,9 @@ function BirthdayLetter() {
               <p className="letter-message">
                 There’s something really poetic about your birthday falling on
                 the very last night of the year, like the year saved its best
-                for last! I don’t even know where to start, but I hope this new
+                for last! 
+                 {"\n\n"}
+                I don’t even know where to start, but I hope this new
                 chapter gives you everything that makes you feel truly happy.
 {"\n\n"}
                 The little things that turn an ordinary day into a good one, the
@@ -108,13 +110,15 @@ function BirthdayLetter() {
                 {"\n\n"}
                 Go experience all the beautiful things waiting for you this
                 year. Surprise yourself, become someone you're even prouder of,
-                and never stop chasing your dreams Happy birthday niniie.
-                {"\n\n"} Once
+                and never stop chasing your dreams!
+                 {"\n\n"}
+                  Happy birthday niniie.
+               Once
                 again I'm really glad I get to have you in another year of my
                 life.
               </p>
 
-              <span className="letter-signature">With  love /•᷅•᷄\੭</span>
+              <span className="letter-signature">With  love ꨄ︎</span>
             </div>
           </div>
         </section>

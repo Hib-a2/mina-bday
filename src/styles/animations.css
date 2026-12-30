@@ -466,6 +466,9 @@
   z-index: 3;
   pointer-events: none;
   mix-blend-mode: screen;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 246, 246, 0.676))
+    drop-shadow(0 0 12px rgba(246, 247, 248, 0.904));
   opacity: 0;
   animation: snowfallAppear 3s ease forwards;
   animation-delay: 0.5s;
@@ -543,7 +546,7 @@
   text-align: center;
   color: #f8edf1c9;
 
-  background: rgba(30, 30, 38, 0.8);
+  background: rgba(18, 15, 28, 0.635) !important; /* dark glassy background */
   border: 1.3px solid rgba(240, 174, 207, 0.557) !important; /* outer border */
   border-radius: 18px;
 
@@ -709,7 +712,7 @@ font-size: clamp(2rem, 4.6vw, 2.8rem);
   font-family: coque, "Lavishly Yours", cursive;
   font-style: normal;
   font-size: 20px;
-  color: #f5c2d9;
+  color: #ffc4df;
 }
 
 /* Soft floating corner icon to reopen the letter */
@@ -808,15 +811,16 @@ font-size: clamp(2rem, 4.6vw, 2.8rem);
   }
 
   .birthday-letter .letter-eyebrow {
-    font-size: clamp(0.1rem, 3.2vw, 1.22rem);
-    line-height: 1.5;
-    margin-bottom: 2px;
+    font-size: clamp(0.1rem, 2.4vw, 1.22rem);
+    line-height: 1;
+    padding-top: 7px;
+    margin-bottom: 5px;
     white-space: nowrap;
   }
 
   .letter-message {
-    font-size: 19px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 1.5;
     letter-spacing: 0.6px;
   }
 }
@@ -830,7 +834,7 @@ font-size: clamp(2rem, 4.6vw, 2.8rem);
   }
 
   .birthday-letter .letter-eyebrow {
-    font-size: clamp(0.9rem, 2.6vw, 1.95rem);
+    font-size: clamp(0.8rem, 1.6vw, 1.95rem);
     line-height: 1.8;
     margin-bottom: 6px;
     white-space: nowrap;
@@ -852,10 +856,14 @@ font-size: clamp(2rem, 4.6vw, 2.8rem);
   }
 
   .birthday-letter .letter-eyebrow {
-    font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+    font-size: clamp(1.25rem, 1.2vw, 1.05rem);
     line-height: 1.9;
     margin-bottom: 6px;
     white-space: nowrap;
+  }
+  .birthday-letter .letter-heading {
+    font-size:3vw;
+    line-height: 1.15;
   }
 
   .letter-message {
@@ -1127,3 +1135,4 @@ padding:0.45rem 1.1rem;
     opacity: 1;
   }
 }
+
