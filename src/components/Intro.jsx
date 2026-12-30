@@ -58,7 +58,7 @@ export default function Intro({ name = "Mina", onStart, onExited }) {
 
      <div className="in-content">
         <p className="in-eyebrow in-rise" style={{ "--d": "0.3s" }}>
-          december 31st. what a day
+          december 30th. what a day
         </p>
 
         <h1 className="in-title in-rise" style={{ "--d": "0.7s" }}>
